@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fb45a"/>
+      <stop offset="0.6" stop-color="#1f8a3c"/>
+      <stop offset="1" stop-color="#11592a"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8343b"/>
+      <stop offset="1" stop-color="#a50f17"/>
+    </linearGradient>
+    <radialGradient id="bell" cx="0.35" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.5" stop-color="#f2c230"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </radialGradient>
+  </defs>
+  <!-- tall cone curling to the right -->
+  <path d="M66 276 C84 196 170 96 292 46 C316 36 340 46 336 66 C316 124 324 208 336 276 Z" fill="url(#green)"/>
+  <path d="M118 262 C140 190 200 120 270 78" stroke="#7ee08f" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.35"/>
+  <!-- band with zigzag trim -->
+  <rect x="40" y="258" width="320" height="64" rx="20" fill="url(#band)"/>
+  <path d="M52 322 L72 340 L92 322 L112 340 L132 322 L152 340 L172 322 L192 340 L212 322 L232 340 L252 322 L272 340 L292 322 L312 340 L332 322 L348 336 L352 322 Z" fill="#a50f17"/>
+  <rect x="40" y="284" width="320" height="10" fill="#f2c230"/>
+  <!-- bell -->
+  <circle cx="330" cy="50" r="24" fill="url(#bell)"/>
+  <path d="M318 58 Q330 66 342 58" stroke="#7a5a00" stroke-width="3" fill="none"/>
+  <circle cx="330" cy="62" r="3.5" fill="#7a5a00"/>
+</svg>

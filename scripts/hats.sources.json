@@ -1,0 +1,129 @@
+[
+  {
+    "id": "web-29",
+    "name": "Fluffy",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG29.png",
+    "flop": "left",
+    "override": {
+      "anchorX": 0.56,
+      "brimWidth": 0.86
+    }
+  },
+  {
+    "id": "web-33",
+    "name": "Snowdrift",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG33.png",
+    "flop": "right",
+    "override": {
+      "anchorX": 0.44,
+      "brimWidth": 0.86
+    }
+  },
+  {
+    "id": "web-12",
+    "name": "Classic",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG12.png",
+    "flop": "left",
+    "override": {
+      "anchorX": 0.6,
+      "brimWidth": 0.76
+    }
+  },
+  {
+    "id": "web-2",
+    "name": "Plush",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG2.png",
+    "flop": "left"
+  },
+  {
+    "id": "web-22",
+    "name": "Cosy",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG22.png",
+    "flop": "right"
+  },
+  {
+    "id": "web-35",
+    "name": "Tall cuff",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG35.png",
+    "flop": "left"
+  },
+  {
+    "id": "web-46",
+    "name": "Glossy",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG46.png",
+    "flop": "right"
+  },
+  {
+    "id": "web-54",
+    "name": "Cartoon",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG54.png",
+    "flop": "left"
+  },
+  {
+    "id": "web-56",
+    "name": "Flat",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG56.png",
+    "flop": "right"
+  },
+  {
+    "id": "web-83",
+    "name": "Smooth",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG83.png",
+    "flop": "right",
+    "override": {
+      "anchorX": 0.43,
+      "brimWidth": 0.84
+    }
+  },
+  {
+    "id": "web-16",
+    "name": "Velvet",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG16.png",
+    "flop": "right",
+    "override": {
+      "anchorX": 0.44,
+      "brimWidth": 0.77
+    }
+  },
+  {
+    "id": "web-15",
+    "name": "Holly",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG15.png",
+    "flop": "right",
+    "override": {
+      "anchorX": 0.4,
+      "brimWidth": 0.78
+    }
+  },
+  {
+    "id": "web-93",
+    "name": "Knit",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG93.png",
+    "flop": "right",
+    "override": {
+      "brimAngleDeg": 26,
+      "levelledAnchorX": 0.39,
+      "levelledBrimWidth": 0.76
+    }
+  },
+  {
+    "id": "web-42",
+    "name": "Feather",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG42.png",
+    "flop": "left",
+    "override": {
+      "anchorX": 0.59,
+      "brimWidth": 0.78
+    }
+  },
+  {
+    "id": "web-85",
+    "name": "Frosty blue",
+    "url": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG85.png",
+    "flop": "left",
+    "override": {
+      "anchorX": 0.56,
+      "brimWidth": 0.78
+    }
+  }
+]
