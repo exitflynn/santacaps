@@ -295,6 +295,52 @@ document.addEventListener('paste', (e) => {
   if (file) openPhoto(file);
 });
 
+// ---- Instagram picture (assisted: the user copies it themselves) -------------------
+
+const igForm = $<HTMLFormElement>('ig-form');
+const igUser = $<HTMLInputElement>('ig-user');
+const igError = $<HTMLParagraphElement>('ig-error');
+const igSteps = $<HTMLOListElement>('ig-steps');
+const igLink = $<HTMLAnchorElement>('ig-link');
+
+igForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  // Accept "@name", "name" or a pasted profile URL.
+  const raw = igUser.value.trim();
+  const fromUrl = raw.match(/instagram\.com\/([^/?#]+)/i)?.[1];
+  const name = (fromUrl ?? raw).replace(/^@/, '');
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(name)) {
+    igError.textContent = 'Instagram usernames use letters, numbers, dots and underscores (up to 30).';
+    igSteps.hidden = true;
+    return;
+  }
+  igError.textContent = '';
+  igUser.value = name;
+  const url = `https://www.instagram.com/${encodeURIComponent(name)}/`;
+  igLink.href = url;
+  igLink.textContent = `@${name}`;
+  igSteps.hidden = false;
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+
+$('paste-btn').addEventListener('click', async () => {
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find((t) => t.startsWith('image/'));
+      if (type) {
+        const blob = await item.getType(type);
+        return openPhoto(new File([blob], 'pasted', { type }));
+      }
+    }
+    igError.textContent = 'No picture on the clipboard yet: copy your profile picture first.';
+  } catch {
+    igError.textContent = `Your browser blocked the paste button. Press ${isMac ? '⌘' : 'Ctrl'}+V instead, or drop the image here.`;
+  }
+});
+
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+if (!isMac) document.querySelectorAll('kbd.mod').forEach((k) => (k.textContent = 'Ctrl'));
+
 $('add').addEventListener('click', async () => {
   const w = editor.working;
   if (!w) return;

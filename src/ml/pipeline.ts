@@ -37,8 +37,26 @@ export class FacePipeline {
   }
 
   async run(src: CanvasImageSource & { width: number; height: number }, opts?: DetectOptions): Promise<Face[]> {
-    const faces = await this.detector.detect(src, opts);
+    let faces = await this.detector.detect(src, opts);
+    // A face that fills the whole frame (a close-up profile picture) is often missed:
+    // try again with a margin around the image.
+    if (!faces.length) faces = await this.detectPadded(src, opts);
     for (const face of faces) face.lm106 = await this.landmarks.run(src, face);
+    return faces;
+  }
+
+  private async detectPadded(src: CanvasImageSource & { width: number; height: number }, opts?: DetectOptions) {
+    const pad = Math.round(Math.max(src.width, src.height) * 0.4);
+    const canvas = new OffscreenCanvas(src.width + 2 * pad, src.height + 2 * pad);
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(src, pad, pad);
+    const faces = await this.detector.detect(canvas, opts);
+    for (const f of faces) {
+      f.box = [f.box[0] - pad, f.box[1] - pad, f.box[2] - pad, f.box[3] - pad];
+      f.kps = f.kps.map((p) => ({ x: p.x - pad, y: p.y - pad }));
+    }
     return faces;
   }
 }

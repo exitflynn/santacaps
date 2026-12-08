@@ -7,9 +7,9 @@ const isolation = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 };
 
-export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the site from /santacaps/.
-  base: command === 'build' ? '/santacaps/' : '/',
+export default defineConfig(({ command, isPreview }) => ({
+  // GitHub Pages serves the site from /santacaps/; `vite preview` mirrors that.
+  base: command === 'build' || isPreview ? '/santacaps/' : '/',
   server: { headers: isolation },
   preview: { headers: isolation },
   // Pre-bundling breaks ORT's lookup of its .wasm files via import.meta.url.

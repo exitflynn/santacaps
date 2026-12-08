@@ -29,8 +29,28 @@
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           Choose a photo
         </span>
-        <span class="drop-hint">or drop it here · paste with <kbd>⌘</kbd><kbd>V</kbd></span>
+        <span class="drop-hint">or drop it here · paste with <kbd class="mod">⌘</kbd><kbd>V</kbd></span>
       </label>
+
+      <div class="or"><span>or</span></div>
+
+      <form id="ig-form" class="ig" autocomplete="off" novalidate>
+        <label class="ig-label" for="ig-user">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          Use your Instagram picture
+        </label>
+        <div class="ig-row">
+          <span class="at" aria-hidden="true">@</span>
+          <input id="ig-user" name="username" placeholder="your.username" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="ig-error" />
+          <button class="btn" type="submit">Open profile</button>
+        </div>
+        <p id="ig-error" class="ig-error" role="alert"></p>
+        <ol id="ig-steps" class="ig-steps" hidden>
+          <li>On <a id="ig-link" target="_blank" rel="noopener noreferrer">your profile</a>, right-click your picture and choose <b>Copy Image</b> (or <b>Save Image</b>). On a phone, take a screenshot.</li>
+          <li>Come back and <button type="button" id="paste-btn" class="link">paste it here</button> (<kbd class="mod">⌘</kbd><kbd>V</kbd>), or drop the saved image or screenshot on this page.</li>
+        </ol>
+        <p class="fine">Nothing is fetched for you: you copy the picture yourself, and it never leaves your browser.</p>
+      </form>
     </main>
 
     <!-- Editor -->
