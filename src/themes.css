@@ -1,0 +1,163 @@
+/*
+ * Design directions. Each [data-theme] overrides the tokens in style.css,
+ * plus a few structural flourishes. "midnight" is the default in style.css.
+ */
+
+/* ---------- Candy Cane: light, playful, rounded ---------- */
+[data-theme='candy'] {
+  --bg: #fff7f2; --bg-2: #ffe8e3;
+  --ink: #3b0d14; --muted: #87545b; --faint: #b48c90;
+  --line: rgb(140 20 40 / .13); --glass: rgb(255 255 255 / .72); --glass-hi: #fff;
+  --hover: #fff0f0; --tile: rgb(255 255 255 / .8); --track: rgb(140 20 40 / .14); --dash: rgb(224 36 58 / .45);
+  --scrim: rgb(255 247 242 / .8); --shadow: 0 24px 60px rgb(160 30 50 / .18);
+  --red: #e0243a; --red-hi: #f2475a; --gold: #148a5c; --on-accent: #fff;
+  --radius: 26px; --snow: rgb(235 90 110);
+  --display: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --sans: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+  --glow-1: rgb(255 120 140 / .25); --glow-2: rgb(120 220 180 / .25);
+  color-scheme: light;
+}
+[data-theme='candy'] body {
+  background:
+    repeating-linear-gradient(135deg, rgb(224 36 58 / .045) 0 26px, transparent 26px 52px),
+    radial-gradient(900px 600px at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 600px at 110% 110%, var(--glow-2), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+[data-theme='candy'] .landing h1 { font-weight: 800; letter-spacing: -.035em; }
+[data-theme='candy'] .landing h1 em { font-style: normal; color: var(--red);
+  background: repeating-linear-gradient(135deg, var(--red) 0 10px, #ff6b7c 10px 20px); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+[data-theme='candy'] .btn, [data-theme='candy'] .chip { border-radius: 999px; }
+[data-theme='candy'] .btn.primary { background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--red-hi) 14px 28px); }
+[data-theme='candy'] .card, [data-theme='candy'] .drop { box-shadow: 0 10px 30px rgb(160 30 50 / .08); }
+[data-theme='candy'] .card h2 { color: var(--red); }
+
+/* ---------- Cosy Cabin: warm firelight, plaid, amber ---------- */
+[data-theme='cabin'] {
+  --bg: #1b120d; --bg-2: #2a1a12;
+  --ink: #f8ead6; --muted: #c9aa86; --faint: #8f735a;
+  --line: rgb(248 234 214 / .11); --glass: rgb(255 236 210 / .05); --glass-hi: rgb(255 236 210 / .09);
+  --hover: rgb(255 236 210 / .14); --tile: rgb(255 236 210 / .04); --track: rgb(255 236 210 / .16); --dash: rgb(233 169 75 / .35);
+  --scrim: rgb(27 18 13 / .7); --shadow: 0 30px 80px rgb(0 0 0 / .55);
+  --red: #b8392a; --red-hi: #d04a36; --gold: #eaa64a; --on-accent: #2a1405;
+  --radius: 14px; --snow: rgb(255 196 130);
+  --display: 'Hoefler Text', Baskerville, 'Iowan Old Style', Georgia, serif;
+  --glow-1: rgb(240 130 50 / .28); --glow-2: rgb(70 110 60 / .25);
+}
+[data-theme='cabin'] body {
+  background:
+    repeating-linear-gradient(0deg, rgb(184 57 42 / .06) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgb(184 57 42 / .06) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .12) 0 14px, transparent 14px 46px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .12) 0 14px, transparent 14px 46px),
+    radial-gradient(1000px 700px at 50% 120%, var(--glow-1), transparent 65%),
+    radial-gradient(800px 600px at -10% -10%, var(--glow-2), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+[data-theme='cabin'] .landing h1 { font-weight: 400; }
+[data-theme='cabin'] .landing h1 em { color: var(--gold); text-shadow: 0 0 30px rgb(240 140 50 / .45); }
+[data-theme='cabin'] .card h2 { font-family: var(--display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--gold); }
+[data-theme='cabin'] .btn.primary { background: linear-gradient(180deg, var(--red-hi), #8f2a1f); }
+[data-theme='cabin'] .card, [data-theme='cabin'] .drop, [data-theme='cabin'] .stage { border-color: rgb(233 169 75 / .18); }
+
+/* ---------- Greeting Card: vintage paper, ink, hard shadows ---------- */
+[data-theme='paper'] {
+  --bg: #f3ebda; --bg-2: #eadfc6;
+  --ink: #1c2a21; --muted: #56655a; --faint: #8b9184;
+  --line: #1c2a21; --glass: #fbf6ea; --glass-hi: #fffdf7;
+  --hover: #fff; --tile: #fffdf7; --track: rgb(28 42 33 / .2); --dash: #1c2a21;
+  --scrim: rgb(243 235 218 / .85); --shadow: 6px 6px 0 #1c2a21;
+  --red: #b3261e; --red-hi: #c8342b; --gold: #1f5c3f; --on-accent: #fff;
+  --radius: 6px; --snow: rgb(179 38 30);
+  --display: Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif;
+  --glow-1: transparent; --glow-2: transparent;
+  color-scheme: light;
+}
+[data-theme='paper'] body {
+  background:
+    radial-gradient(rgb(28 42 33 / .07) 1px, transparent 1.2px) 0 0 / 16px 16px,
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+[data-theme='paper'] .landing h1 { font-weight: 400; letter-spacing: -.01em; }
+[data-theme='paper'] .landing h1 em { color: var(--red); }
+[data-theme='paper'] .card, [data-theme='paper'] .drop {
+  border-width: 1.5px; box-shadow: 4px 4px 0 var(--ink); backdrop-filter: none;
+}
+[data-theme='paper'] .drop { border-style: solid; }
+[data-theme='paper'] .drop:hover, [data-theme='paper'] .drop.over { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); background: var(--glass-hi); }
+[data-theme='paper'] .btn { border-radius: 6px; border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+[data-theme='paper'] .btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+[data-theme='paper'] .btn.primary { background: var(--red); box-shadow: 3px 3px 0 var(--ink); }
+[data-theme='paper'] .actions .btn { box-shadow: none; border-color: transparent; }
+[data-theme='paper'] .card h2 { color: var(--red); }
+[data-theme='paper'] .tile { border-color: rgb(28 42 33 / .25); }
+[data-theme='paper'] .pill { border: 1.5px solid var(--ink); background: var(--glass-hi); }
+
+/* ---------- Arcade: neon synthwave, mono type ---------- */
+[data-theme='neon'] {
+  --bg: #07060d; --bg-2: #13092a;
+  --ink: #f2ebff; --muted: #a99dcc; --faint: #6d6492;
+  --line: rgb(180 140 255 / .2); --glass: rgb(140 90 255 / .07); --glass-hi: rgb(140 90 255 / .13);
+  --hover: rgb(140 90 255 / .22); --tile: rgb(140 90 255 / .05); --track: rgb(180 140 255 / .22); --dash: rgb(46 242 255 / .45);
+  --scrim: rgb(7 6 13 / .75); --shadow: 0 0 0 1px rgb(255 46 136 / .25), 0 30px 90px rgb(255 46 136 / .18);
+  --red: #ff2e88; --red-hi: #ff5aa2; --gold: #2ef2ff; --on-accent: #07060d;
+  --radius: 10px; --snow: rgb(46 242 255);
+  --display: ui-monospace, 'SF Mono', Menlo, monospace;
+  --sans: ui-monospace, 'SF Mono', Menlo, monospace;
+  --glow-1: rgb(255 46 136 / .3); --glow-2: rgb(46 242 255 / .18);
+}
+[data-theme='neon'] body {
+  background:
+    linear-gradient(transparent 62%, rgb(255 46 136 / .08)),
+    repeating-linear-gradient(90deg, rgb(180 140 255 / .07) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgb(180 140 255 / .07) 0 1px, transparent 1px 64px),
+    radial-gradient(1100px 600px at 50% -20%, var(--glow-1), transparent 60%),
+    radial-gradient(800px 600px at 100% 110%, var(--glow-2), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+[data-theme='neon'] .landing h1 { font-size: clamp(2rem, 5.6vw, 3.8rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.03em; text-shadow: 0 0 24px rgb(255 46 136 / .55); }
+[data-theme='neon'] .landing h1 em { font-style: normal; color: var(--gold); text-shadow: 0 0 22px rgb(46 242 255 / .7); }
+[data-theme='neon'] .btn.primary { background: var(--red); box-shadow: 0 0 24px rgb(255 46 136 / .6), inset 0 0 0 1px rgb(255 255 255 / .3); }
+[data-theme='neon'] .card h2 { color: var(--gold); }
+[data-theme='neon'] .tile[aria-selected='true'] { box-shadow: 0 0 0 1px var(--gold), 0 0 18px rgb(46 242 255 / .45); }
+[data-theme='neon'] .brand { text-transform: uppercase; letter-spacing: .08em; font-size: 1rem; }
+
+/* ---------- Frost: Nordic minimal, icy, airy ---------- */
+[data-theme='frost'] {
+  --bg: #f0f5fa; --bg-2: #dde7f1;
+  --ink: #0f2134; --muted: #5a6d83; --faint: #8d9db1;
+  --line: rgb(15 33 52 / .1); --glass: rgb(255 255 255 / .62); --glass-hi: rgb(255 255 255 / .9);
+  --hover: #fff; --tile: rgb(255 255 255 / .7); --track: rgb(15 33 52 / .12); --dash: rgb(42 111 219 / .35);
+  --scrim: rgb(240 245 250 / .8); --shadow: 0 30px 70px rgb(40 80 130 / .16);
+  --red: #d8323f; --red-hi: #e8505b; --gold: #2a6fdb; --on-accent: #fff;
+  --radius: 20px; --snow: rgb(120 160 205);
+  --display: 'Avenir Next', Avenir, 'Helvetica Neue', system-ui, sans-serif;
+  --sans: 'Avenir Next', Avenir, 'Helvetica Neue', system-ui, sans-serif;
+  --glow-1: rgb(150 195 245 / .45); --glow-2: rgb(255 255 255 / .9);
+  color-scheme: light;
+}
+[data-theme='frost'] .landing h1 { font-weight: 300; letter-spacing: -.045em; }
+[data-theme='frost'] .landing h1 em { font-style: normal; font-weight: 600; color: var(--red); }
+[data-theme='frost'] .card, [data-theme='frost'] .drop { backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 8px 30px rgb(40 80 130 / .07); }
+[data-theme='frost'] .card h2 { letter-spacing: .18em; }
+[data-theme='frost'] .btn.primary { background: var(--ink); box-shadow: 0 10px 24px rgb(15 33 52 / .25); }
+[data-theme='frost'] .brand { font-weight: 500; letter-spacing: -.01em; }
+
+/* Light themes: keep the photo stage readable and the status pill legible. */
+[data-theme='candy'] .status.error, [data-theme='paper'] .status.error, [data-theme='frost'] .status.error { color: #fff; }
+
+/* ---------- local theme picker (dev only) ---------- */
+.theme-picker {
+  position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 50;
+  display: flex; gap: 4px; padding: 5px; border-radius: 999px;
+  background: rgb(20 20 28 / .82); backdrop-filter: blur(12px); border: 1px solid rgb(255 255 255 / .15);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .3); font: 600 12px system-ui, sans-serif;
+}
+.theme-picker button {
+  all: unset; cursor: pointer; padding: 7px 12px; border-radius: 999px; color: #ddd; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.theme-picker button:hover { background: rgb(255 255 255 / .1); }
+.theme-picker button[aria-pressed='true'] { background: #fff; color: #111; }
+.theme-picker i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+@media (max-width: 900px) { .theme-picker { bottom: auto; top: 64px; max-width: 94vw; overflow-x: auto; } }

@@ -34,12 +34,10 @@ boxes match within 0.7 px and landmarks within 0.4 px, on both the WebGPU and WA
 Debugging aids: "Show detections" draws boxes, keypoints and landmarks; `?threads=1` forces
 single-threaded WASM.
 
-## Instagram profile pictures
+## Pasting a picture
 
-Type an @username (or paste a profile link): the profile opens in a new tab, and you copy or save the picture
-yourself, then paste it (⌘V / Ctrl+V, or the paste button) or drop it on the page. Nothing fetches from
-Instagram for you: it has no public API for this and blocks requests from other sites, and working around that
-would mean impersonating its app. Close-up pictures where the face fills the frame get a second detection pass
+Besides choosing or dropping a file, you can paste an image anywhere on the page (⌘V / Ctrl+V), for example
+a profile picture you copied. Close-up pictures where the face fills the frame get a second detection pass
 with a margin added around the image.
 
 ## Hosting

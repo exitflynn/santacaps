@@ -22,12 +22,16 @@ export function startSnow(canvas: HTMLCanvasElement) {
   resize();
   addEventListener('resize', resize);
 
+  const readColor = () => getComputedStyle(canvas).getPropertyValue('--snow').trim() || '#fff';
+  let color = readColor();
+  addEventListener('themechange', () => (color = readColor()));
+
   let last = performance.now();
   const frame = (now: number) => {
     const dt = Math.min(50, now - last);
     last = now;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.fillStyle = color;
     for (const f of flakes) {
       f.y += f.speed * dt * (0.6 + f.r / 2);
       f.drift += dt * 0.0006;
@@ -36,7 +40,7 @@ export function startSnow(canvas: HTMLCanvasElement) {
         f.x = Math.random();
       }
       const x = (f.x + Math.sin(f.drift) * 0.01) * w;
-      ctx.globalAlpha = 0.25 + f.r / 4;
+      ctx.globalAlpha = (0.25 + f.r / 4) * 0.55;
       ctx.beginPath();
       ctx.arc(x, f.y * h, f.r, 0, Math.PI * 2);
       ctx.fill();
